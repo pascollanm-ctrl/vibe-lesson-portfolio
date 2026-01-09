@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pascollan-muriki.netlify.app/sitemap-index.xml
+
+
+

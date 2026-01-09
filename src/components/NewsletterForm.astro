@@ -1,0 +1,65 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary';
+  title?: string;
+  subtitle?: string;
+}
+
+const { 
+  variant = 'primary',
+  title = 'Join My Weekly Newsletter',
+  subtitle = 'Stay updated with my latest work, insights, and projects.'
+} = Astro.props;
+---
+
+<div class={`${variant === 'primary' ? 'bg-black text-white py-16 px-6' : 'py-12'} max-w-[960px] mx-auto`}>
+  <div class={`${variant === 'primary' ? 'text-center' : ''} mb-8`}>
+    <h2 class={`font-heading text-3xl md:text-4xl mb-4 ${variant === 'primary' ? '' : 'uppercase'}`}>
+      {title}
+    </h2>
+    {subtitle && (
+      <p class={`text-lg ${variant === 'primary' ? 'text-white/80' : 'text-black/70'}`}>
+        {subtitle}
+      </p>
+    )}
+  </div>
+  
+  <form 
+    class={`flex flex-col sm:flex-row gap-4 max-w-md ${variant === 'primary' ? 'mx-auto' : ''}`}
+    method="POST"
+    action="#"
+  >
+    <input
+      type="email"
+      name="email"
+      placeholder="Enter your email"
+      required
+      class={`
+        flex-1 px-6 py-4 text-base
+        border-2 border-black
+        focus:outline-none focus:ring-2 focus:ring-violent-red focus:border-violent-red
+        ${variant === 'primary' ? 'bg-white text-black placeholder:text-black/50' : 'bg-white text-black placeholder:text-black/50'}
+      `}
+    />
+    <button
+      type="submit"
+      class={`
+        px-8 py-4 text-base font-heading font-bold uppercase
+        bg-violent-red text-white
+        border-2 border-violent-red
+        hover:bg-white hover:text-violent-red
+        transition-colors duration-200
+        whitespace-nowrap
+      `}
+    >
+      Subscribe
+    </button>
+  </form>
+  
+  <p class={`text-sm mt-4 text-center ${variant === 'primary' ? 'text-white/60' : 'text-black/50'}`}>
+    No spam. Unsubscribe anytime.
+  </p>
+</div>
+
+
+

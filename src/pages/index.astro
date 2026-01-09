@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+
+const title = 'Pascollan Muriki | Portfolio';
+const description = 'Portfolio website of Pascollan Muriki. Discover my work, projects, and join my weekly newsletter.';
+---
+
+<Layout title={title} description={description} currentPage="/">
+  <!-- Hero Section -->
+  <section class="max-w-[960px] mx-auto px-6 py-16 md:py-24">
+    <div class="mb-16 md:mb-20">
+      <h1 class="font-heading text-5xl md:text-7xl mb-6 leading-tight">
+        Pascollan Muriki
+      </h1>
+      <p class="text-xl md:text-2xl text-black/70 max-w-2xl leading-relaxed">
+        [PLACEHOLDER: Short tagline or subtitle introducing Pascollan. This will be replaced with actual content later.]
+      </p>
+    </div>
+
+    <!-- Newsletter Signup CTA -->
+    <NewsletterForm 
+      variant="primary"
+      title="Join My Weekly Newsletter"
+      subtitle="Stay updated with my latest work, insights, and projects."
+    />
+  </section>
+
+  <!-- Secondary Section -->
+  <section class="max-w-[960px] mx-auto px-6 py-16 md:py-24 border-t border-black/10">
+    <div class="mb-12">
+      <h2 class="font-heading text-3xl md:text-4xl mb-6">
+        About My Work
+      </h2>
+      <div class="prose prose-lg max-w-2xl">
+        <p class="text-lg text-black/70 leading-relaxed mb-4">
+          [PLACEHOLDER: Brief introduction about Pascollan and his work. This section will contain actual content about background, expertise, and current focus areas.]
+        </p>
+        <p class="text-lg text-black/70 leading-relaxed">
+          [PLACEHOLDER: Additional context or key highlights. Visitors can learn more by exploring the projects page.]
+        </p>
+      </div>
+    </div>
+    
+    <a 
+      href="/projects"
+      class="inline-block px-8 py-4 bg-violent-red text-white font-heading font-bold uppercase border-2 border-violent-red hover:bg-white hover:text-violent-red transition-colors duration-200"
+    >
+      View Projects
+    </a>
+  </section>
+</Layout>
+
+
+

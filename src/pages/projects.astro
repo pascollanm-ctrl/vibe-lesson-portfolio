@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const title = 'Projects | Pascollan Muriki';
+const description = 'Explore the projects and work of Pascollan Muriki.';
+
+// Placeholder project data - replace with actual content later
+const projects = [
+  {
+    title: 'Project Title 1',
+    description: '[PLACEHOLDER: Brief description of the project. This will be replaced with actual project details including what it is, what problem it solves, technologies used, and key outcomes.]',
+    imageUrl: undefined, // Add image path when ready: '/projects/project1.jpg'
+    link: '#'
+  },
+  {
+    title: 'Project Title 2',
+    description: '[PLACEHOLDER: Brief description of another project. Include relevant context about the work, impact, and results achieved.]',
+    imageUrl: undefined, // Add image path when ready: '/projects/project2.jpg'
+    link: '#'
+  },
+  {
+    title: 'Project Title 3',
+    description: '[PLACEHOLDER: Description of a third project. Maintain consistency in format but vary the content to showcase different types of work.]',
+    imageUrl: undefined, // Add image path when ready: '/projects/project3.jpg'
+    link: '#'
+  },
+  {
+    title: 'Project Title 4',
+    description: '[PLACEHOLDER: Additional project placeholder. You can add or remove projects as needed when replacing with real content.]',
+    imageUrl: undefined, // Add image path when ready: '/projects/project4.jpg'
+    link: '#'
+  },
+];
+---
+
+<Layout title={title} description={description} currentPage="/projects">
+  <section class="max-w-[960px] mx-auto px-6 py-16 md:py-24">
+    <div class="mb-16">
+      <h1 class="font-heading text-5xl md:text-7xl mb-6">
+        Projects
+      </h1>
+      <p class="text-xl md:text-2xl text-black/70 max-w-2xl leading-relaxed">
+        [PLACEHOLDER: Introduction to the projects section. This could explain the type of work showcased, the range of projects, or how they're organized.]
+      </p>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 mb-16">
+      {projects.map((project) => (
+        <ProjectCard 
+          title={project.title}
+          description={project.description}
+          imageUrl={project.imageUrl}
+          link={project.link}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- Newsletter Signup Section -->
+  <section class="border-t border-black/10">
+    <NewsletterForm 
+      variant="secondary"
+      title="Stay Updated"
+      subtitle="Get notified when I publish new projects and updates."
+    />
+  </section>
+</Layout>
+

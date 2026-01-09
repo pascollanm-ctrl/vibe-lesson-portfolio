@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  imageUrl?: string;
+  link?: string;
+}
+
+const { title, description, imageUrl, link = '#' } = Astro.props;
+---
+
+<div class="border-2 border-black hover:border-violent-red transition-colors duration-200">
+  {imageUrl ? (
+    <div class="aspect-video bg-black/5 border-b-2 border-black">
+      <img 
+        src={imageUrl} 
+        alt={title}
+        class="w-full h-full object-cover"
+      />
+    </div>
+  ) : (
+    <div class="aspect-video bg-black/5 border-b-2 border-black flex items-center justify-center">
+      <span class="text-black/20 font-heading text-sm uppercase">Image Placeholder</span>
+    </div>
+  )}
+  <div class="p-6">
+    <h3 class="font-heading text-2xl mb-3">{title}</h3>
+    <p class="text-black/70 mb-4 leading-relaxed">{description}</p>
+    {link && (
+      <a 
+        href={link} 
+        class="inline-block font-heading text-sm uppercase text-violent-red hover:underline"
+      >
+        View Project →
+      </a>
+    )}
+  </div>
+</div>
+
